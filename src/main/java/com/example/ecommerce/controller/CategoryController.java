@@ -12,8 +12,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.ecommerce.dto.CategoryResponse;
 import com.example.ecommerce.dto.createCategoryRequest;
-import com.example.ecommerce.entity.Category;
 import com.example.ecommerce.service.CategoryService;
 
 import jakarta.validation.Valid;
@@ -55,7 +55,7 @@ public class CategoryController {
      */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Category createCategory(@Valid @RequestBody createCategoryRequest request) {
+    public CategoryResponse createCategory(@Valid @RequestBody createCategoryRequest request) {
         // Data Flow: Request -> Controller -> Service -> Repository -> Database
         return categoryService.createCategory(request);
     }
@@ -64,7 +64,7 @@ public class CategoryController {
      * @GetMapping handles HTTP GET requests for retrieving data.
      */
     @GetMapping
-    public List<Category> getAllCategories() {
+    public List<CategoryResponse> getAllCategories() {
         return categoryService.getAllCategories();
     }
 

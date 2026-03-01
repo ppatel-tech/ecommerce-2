@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.example.ecommerce.dto.CategoryResponse;
 import com.example.ecommerce.dto.createCategoryRequest;
 import com.example.ecommerce.entity.Category;
 import com.example.ecommerce.repository.CategoryRepository;
@@ -38,18 +39,21 @@ public class CategoryService {
      * Here we can add extra logic like trimming whitespace or checking
      * if the name already exists.
      */
-    public Category createCategory(createCategoryRequest request) {
+    public CategoryResponse createCategory(createCategoryRequest request) {
         Category category = new Category();
         category.setName(request.getName().trim());
         // We delegate the actual saving to the repository layer.
-        return categoryRepository.save(category);
+        return mapToCategoryResponse(categoryRepository.save(category));
     }
 
     /**
      * Returns a list of all categories stored in the database.
      */
-    public List<Category> getAllCategories() {
-        return categoryRepository.findAll();
+    public List<CategoryResponse> getAllCategories() {
+        return categoryRepository.findAll()
+                .stream()
+                .map(this::mapToCategoryResponse)
+                .toList();
     }
 
     /**
@@ -58,6 +62,16 @@ public class CategoryService {
     public void deleteByid(Long id) {
 
         categoryRepository.deleteById(id);
+    }
+
+    /**
+     * Mapping from Entity to DTO.
+     */
+    private CategoryResponse mapToCategoryResponse(Category category) {
+        CategoryResponse response = new CategoryResponse();
+        response.setId(category.getId());
+        response.setName(category.getName());
+        return response;
     }
 
 }

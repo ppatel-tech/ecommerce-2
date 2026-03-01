@@ -33,6 +33,7 @@ import jakarta.validation.Valid;
 @RequestMapping("/api/products")
 public class ProductController {
 
+    // we need Service layer so we will ask it from spring
     private final ProductService productService;
 
     public ProductController(ProductService productService) {
@@ -52,12 +53,14 @@ public class ProductController {
 
     }
 
-    /**
-     * Creation Endpoint.
-     * Note the use of @Valid here. If the client sends an invalid product
-     * (e.g., negative price), Spring stops execution here and routes to
-     * our GlobalExceptionHandler before we even reach the Service layer.
-     */
+    // create a product
+
+    // @PostMapping handles HTTP POST requests (e.g., creating data).
+    // @ResponseStatus(HttpStatus.CREATED) sends a 201 Created status code on
+    // success.
+    // @Valid triggers validation rules defined in the CreateProductRequest DTO.
+    // @RequestBody tells Spring to map the incoming JSON body to the request
+    // object.
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ProductResponse createProduct(@Valid @RequestBody CreateProductRequest request) {

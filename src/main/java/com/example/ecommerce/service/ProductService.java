@@ -131,10 +131,16 @@ public class ProductService {
 
     }
 
-    /**
-     * Pagination example. Using Page<T> allows the frontend to request
-     * only a small chunk of data (e.g., first 10 items), improving performance.
+    // manual object creation
+    /*
+     * public Page<Product> getProductsManually(int page, int size) {
+     * // Ye raha manual object creation
+     * Pageable pageable = PageRequest.of(page, size);
+     * 
+     * return productRepository.findAll(pageable);
+     * }
      */
+
     public Page<ProductResponse> getProducts(Pageable pageable) {
         return productRepository.findAll(pageable)
                 .map(this::mapToProductResponse);
